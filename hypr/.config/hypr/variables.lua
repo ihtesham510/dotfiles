@@ -86,6 +86,10 @@ return {
 	kbGroupLockActive = "SUPER + SHIFT + Comma",
 
 	-- Window Actions
+	kbWindowMoveToLeftWindow = { "SUPER + H" },
+	kbWindowMoveToRightWindow = { "SUPER + L" },
+	kbWindowMoveToTopWindow = { "SUPER + K" },
+	kbWindowMoveToBottomWindow = { "SUPER + J" },
 	kbWindowDecreaseWidth = { "SUPER + Minus", "SUPER + ALT + Left" },
 	kbWindowIncreaseWidth = { "SUPER + Equal", "SUPER + ALT + Right" },
 	kbWindowDecreaseHeight = { "SUPER + ALT + Minus", "SUPER + ALT + Up" },
@@ -140,11 +144,12 @@ return {
 	kbSession = "CTRL + ALT + Delete",
 	kbShowSidebar = "SUPER + N",
 	kbClearNotifs = "CTRL + ALT + C",
-	kbShowPanels = "SUPER + K",
-	kbLock = "SUPER + L",
-	kbRestoreLock = "SUPER + ALT + L",
+	kbShowPanels = "SUPER + SHIFT + K",
+	kbLock = "SUPER + SHIFT + L",
+	kbRestoreLock = "SUPER + CTRL + ALT + L",
 	kbSleep = "SUPER + SHIFT + L",
-	kbWallpaperChanger = "SUPER + U",
+	kbWallpaperChanger = "SUPER + ALT + U",
+	kbSchemeChanger = "SUPER + ALT + C",
 	kbPowerControl = "SUPER + ALT + P",
 
 	-- Clipboard and emoji picker

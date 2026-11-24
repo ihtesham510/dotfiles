@@ -107,9 +107,17 @@ create_bind(vars.kbUngroup, hl.dsp.window.move({ out_of_group = true }))
 create_bind(vars.kbGroupLockActive, hl.dsp.group.lock_active())
 
 -- Window actions
-for _, dir in ipairs({ "left", "right", "up", "down" }) do
+local directions = { "left", "right", "up", "down" }
+
+for _, dir in ipairs(directions) do
 	create_bind("SUPER + " .. dir, hl.dsp.focus({ direction = dir }))
 	create_bind("SUPER + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
+end
+
+for i, key in ipairs({ "H", "L", "K", "J" }) do
+	local dir = directions[i]
+	create_bind("SUPER + " .. key, hl.dsp.focus({ direction = dir }))
+	create_bind("SUPER + ALT + " .. key, hl.dsp.window.move({ direction = dir }))
 end
 
 create_bind(vars.kbWindowDecreaseWidth, fn.resize_active_window(-10, 0), repeating)
@@ -171,6 +179,7 @@ create_bind(vars.kbRecordSound, hl.dsp.exec_cmd("caelestia record -s"))
 create_bind(vars.kbRecordRegion, hl.dsp.exec_cmd("caelestia record -r"))
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 create_bind(vars.kbWallpaperChanger, hl.dsp.exec_cmd("qs ipc call notch open wallpaper"))
+create_bind(vars.kbSchemeChanger, hl.dsp.exec_cmd("qs ipc call notch open schemechanger"))
 create_bind(vars.kbPowerControl, hl.dsp.exec_cmd("qs ipc call notch open powerpanel"))
 
 -- Brightness
