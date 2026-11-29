@@ -11,6 +11,24 @@ return {
 
   config = function()
     local servers = {
+      harper_ls = {
+        filetypes = {
+          'markdown',
+        },
+        settings = {
+          userDictPath = vim.fn.expand '~/.config/harper/user.dict',
+          workspaceDictPath = '.harper.dict',
+          isolateEnglish = true,
+          linters = {
+            SpellCheck = true,
+            RepeatedWords = true,
+            UnclosedQuotes = true,
+            SpelledNumbers = true,
+            CorrectNumberSuffix = true,
+            AnA = true,
+          },
+        },
+      },
       sqlls = {},
       qmlls = {
         cmd = { 'qmlls6' },
