@@ -16,3 +16,8 @@ output_path = '~/.config/hypr/scheme/current.lua'
 [templates.neovim]
 input_path = "~/.config/matugen/templates/nvim-colors.lua"
 output_path = "~/.cache/matugen/nvim-colors.lua"
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty-colors.conf"
+output_path = "~/.cache/kitty/colors.conf"
+post_hook = "pkill -SIGUSR1 kitty"
