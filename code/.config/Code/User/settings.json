@@ -1,0 +1,954 @@
+{
+  "editor.renderWhitespace": "trailing",
+  "editor.multiCursorModifier": "ctrlCmd",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.fontLigatures": true,
+  "prettier.tabWidth": 4,
+  "editor.minimap.autohide": "mouseover",
+  "security.workspace.trust.startupPrompt": "always",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "prettier.printWidth": 120,
+  "prettier.arrowParens": "avoid",
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "workbench.list.smoothScrolling": true,
+  "editor.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+  "javascript.preferences.importModuleSpecifierEnding": "minimal",
+  "typescript.preferences.importModuleSpecifierEnding": "minimal",
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "codeium.enableCodeLens": false,
+  "typescript.preferences.preferTypeOnlyAutoImports": true,
+  "editor.suggestSelection": "recentlyUsedByPrefix",
+  "workbench.iconTheme": "catppuccin-mocha",
+  "git.enableSmartCommit": true,
+  "codeium.enableConfig": {
+    "*": true,
+    "fish": true,
+    "qml": true
+  },
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "doxdocgen.generic.boolReturnsTrueFalse": false,
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "qt-qml.qmlls.additionalImportPaths": [
+    "/usr/lib/qt6/qml"
+  ],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "ruff.lineLength": 120,
+  "python.languageServer": "Pylance",
+  "editor.inlayHints.enabled": "off",
+  "qt-qml.qmlls.customExePath": "/usr/bin/qmlls6",
+  "qt-qml.doNotAskForQmllsDownload": true,
+  "[qml]": {
+    "editor.defaultFormatter": "Delgan.qml-format"
+  },
+  // ===========================================================
+  //  VSCodeVim settings — converted from variables.lua (Neovim)
+  // ===========================================================
+  // ---------- OPTIONS ----------
+  "vim.leader": "<space>",
+  // number = true, relativenumber = false
+  "editor.lineNumbers": "on",
+  // tabstop = 2, shiftwidth = 2, expandtab = true
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  // wrap = false
+  "editor.wordWrap": "off",
+  // showtabline = 2 (always show tabs)
+  "workbench.editor.showTabs": "multiple",
+  // cursorline = true
+  "editor.renderLineHighlight": "all",
+  // signcolumn = "yes"
+  "editor.glyphMargin": true,
+  // ignorecase / smartcase
+  "vim.ignorecase": true,
+  "vim.smartcase": true,
+  "vim.hlsearch": true,
+  "vim.incsearch": true,
+  // clipboard = "unnamedplus"
+  "vim.useSystemClipboard": true,
+  // fileencoding = "utf-8"
+  "files.encoding": "utf8",
+  // splitright / splitbelow
+  "vim.splitright": true,
+  "vim.splitbelow": true,
+  "workbench.editor.openSideBySideDirection": "right",
+  // scrolloff = 8
+  "editor.cursorSurroundingLines": 8,
+  "editor.cursorSurroundingLinesStyle": "all",
+  // makes <leader>sw (grepString) prefill the word under the cursor
+  "search.seedWithNearestWord": true,
+  // keep Ctrl keys (<C-h/j/k/l>, <C-c>, <C-d>, <C-a>, <C-x>) handled by Vim
+  "vim.useCtrlKeys": true,
+  // performance recommendation from the VSCodeVim docs
+  "extensions.experimental.affinity": {
+    "vscodevim.vim": 1
+  },
+  // ---------- INSERT MODE ----------
+  "vim.insertModeKeyBindingsNonRecursive": [
+    // exitInsertMode = { 'jk', 'kj' }
+    {
+      "before": [
+        "j",
+        "k"
+      ],
+      "after": [
+        "<Esc>"
+      ]
+    },
+    {
+      "before": [
+        "k",
+        "j"
+      ],
+      "after": [
+        "<Esc>"
+      ]
+    }
+  ],
+  // ---------- NORMAL MODE ----------
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // ----- basics -----
+    {
+      "before": [
+        "<leader>",
+        "w"
+      ],
+      "commands": [
+        ":w"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "q"
+      ],
+      "commands": [
+        ":q"
+      ]
+    },
+    // open_alpha (dashboard) -> Welcome page
+    {
+      "before": [
+        "<leader>",
+        "a"
+      ],
+      "commands": [
+        "workbench.action.showWelcomePage"
+      ]
+    },
+    // increment / decrement
+    {
+      "before": [
+        "+"
+      ],
+      "after": [
+        "<C-a>"
+      ]
+    },
+    {
+      "before": [
+        "-"
+      ],
+      "after": [
+        "<C-x>"
+      ]
+    },
+    // tabs
+    {
+      "before": [
+        "L"
+      ],
+      "commands": [
+        "workbench.action.nextEditor"
+      ]
+    },
+    {
+      "before": [
+        "H"
+      ],
+      "commands": [
+        "workbench.action.previousEditor"
+      ]
+    },
+    {
+      "before": [
+        ","
+      ],
+      "commands": [
+        "workbench.action.closeActiveEditor"
+      ]
+    },
+    // switchWindows
+    {
+      "before": [
+        "<C-h>"
+      ],
+      "commands": [
+        "workbench.action.navigateLeft"
+      ]
+    },
+    {
+      "before": [
+        "<C-j>"
+      ],
+      "commands": [
+        "workbench.action.navigateDown"
+      ]
+    },
+    {
+      "before": [
+        "<C-k>"
+      ],
+      "commands": [
+        "workbench.action.navigateUp"
+      ]
+    },
+    {
+      "before": [
+        "<C-l>"
+      ],
+      "commands": [
+        "workbench.action.navigateRight"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "n",
+        "h"
+      ],
+      "commands": [
+        ":nohl"
+      ]
+    },
+    // copyWholeBuffer / deleteAndYankWholeBuffer
+    {
+      "before": [
+        "<C-c>"
+      ],
+      "after": [
+        "m",
+        "z",
+        "g",
+        "g",
+        "V",
+        "G",
+        "y",
+        "`",
+        "z"
+      ]
+    },
+    {
+      "before": [
+        "<C-d>"
+      ],
+      "after": [
+        "g",
+        "g",
+        "V",
+        "G",
+        "d"
+      ]
+    },
+    // ----- window management -----
+    {
+      "before": [
+        "w",
+        "j"
+      ],
+      "commands": [
+        "workbench.action.splitEditorDown"
+      ]
+    },
+    {
+      "before": [
+        "w",
+        "l"
+      ],
+      "commands": [
+        "workbench.action.splitEditorRight"
+      ]
+    },
+    {
+      "before": [
+        "w",
+        "x"
+      ],
+      "commands": [
+        "workbench.action.closeEditorsAndGroup"
+      ]
+    },
+    {
+      "before": [
+        "w",
+        "e"
+      ],
+      "commands": [
+        "workbench.action.evenEditorWidths"
+      ]
+    },
+    // increase/decrease window size (<A-(> / <A-)>) -> see keybindings.json
+    // ----- telescope: finds -----
+    {
+      "before": [
+        "s",
+        "s"
+      ],
+      "commands": [
+        "workbench.action.showCommands"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "s"
+      ],
+      "commands": [
+        "workbench.action.showCommands"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "R"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "R"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "d"
+      ],
+      "commands": [
+        "workbench.actions.view.problems"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "d"
+      ],
+      "commands": [
+        "workbench.actions.view.problems"
+      ]
+    },
+    {
+      "before": [
+        "f",
+        "f"
+      ],
+      "commands": [
+        "workbench.action.quickOpen"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "f",
+        "f"
+      ],
+      "commands": [
+        "workbench.action.quickOpen"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "f"
+      ],
+      "commands": [
+        "workbench.action.quickOpen"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "f"
+      ],
+      "commands": [
+        "workbench.action.quickOpen"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "r"
+      ],
+      "commands": [
+        "workbench.action.openRecent"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "r"
+      ],
+      "commands": [
+        "workbench.action.openRecent"
+      ]
+    },
+    // findTodos (needs the "Todo Tree" extension)
+    {
+      "before": [
+        "s",
+        "t"
+      ],
+      "commands": [
+        "workbench.view.extension.todo-tree-container"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "t"
+      ],
+      "commands": [
+        "workbench.view.extension.todo-tree-container"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "<leader>"
+      ],
+      "commands": [
+        "workbench.action.showAllEditors"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "c"
+      ],
+      "commands": [
+        "workbench.action.openSettingsJson"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "c"
+      ],
+      "commands": [
+        "workbench.action.openSettingsJson"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "k"
+      ],
+      "commands": [
+        "workbench.action.openGlobalKeybindings"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "k"
+      ],
+      "commands": [
+        "workbench.action.openGlobalKeybindings"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "h"
+      ],
+      "commands": [
+        "workbench.action.openDocumentationUrl"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "h"
+      ],
+      "commands": [
+        "workbench.action.openDocumentationUrl"
+      ]
+    },
+    // ----- git -----
+    // gitFiles/gitStash/gitStatus/gitCommits/gitBranches were all <leader>gf in the Lua file
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "f"
+      ],
+      "commands": [
+        "workbench.view.scm"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "l"
+      ],
+      "commands": [
+        "workbench.view.scm"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "j"
+      ],
+      "commands": [
+        "workbench.action.editor.nextChange"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "k"
+      ],
+      "commands": [
+        "workbench.action.editor.previousChange"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "J"
+      ],
+      "commands": [
+        "cursorTop",
+        "workbench.action.editor.nextChange"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "K"
+      ],
+      "commands": [
+        "cursorBottom",
+        "workbench.action.editor.previousChange"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "s"
+      ],
+      "commands": [
+        "git.stageSelectedRanges"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "S"
+      ],
+      "commands": [
+        "git.stage"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "u"
+      ],
+      "commands": [
+        "git.unstageSelectedRanges"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "r"
+      ],
+      "commands": [
+        "git.revertSelectedRanges"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "R"
+      ],
+      "commands": [
+        "git.clean"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "p"
+      ],
+      "commands": [
+        "editor.action.dirtydiff.next"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "d"
+      ],
+      "commands": [
+        "editor.action.dirtydiff.next"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "D"
+      ],
+      "commands": [
+        "git.openChange"
+      ]
+    },
+    // blame (needs the GitLens extension)
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "b"
+      ],
+      "commands": [
+        "gitlens.toggleLineBlame"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "g",
+        "h",
+        "B"
+      ],
+      "commands": [
+        "gitlens.toggleFileBlame"
+      ]
+    },
+    // ----- grep -----
+    // NOTE: 'F' shadows Vim's backward find-char (same as in your Lua file)
+    {
+      "before": [
+        "F"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "F"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "o"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "o"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "?"
+      ],
+      "commands": [
+        "actions.find"
+      ]
+    },
+    {
+      "before": [
+        "s",
+        "w"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "s",
+        "w"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    // ----- bookmarks (needs the "Bookmarks" extension by alefragnani) -----
+    {
+      "before": [
+        "m",
+        "m"
+      ],
+      "commands": [
+        "bookmarks.toggle"
+      ]
+    },
+    {
+      "before": [
+        "m",
+        "i"
+      ],
+      "commands": [
+        "bookmarks.toggleLabeled"
+      ]
+    },
+    {
+      "before": [
+        "m",
+        "c"
+      ],
+      "commands": [
+        "bookmarks.clear"
+      ]
+    },
+    {
+      "before": [
+        "m",
+        "k"
+      ],
+      "commands": [
+        "bookmarks.jumpToPrevious"
+      ]
+    },
+    {
+      "before": [
+        "m",
+        "j"
+      ],
+      "commands": [
+        "bookmarks.jumpToNext"
+      ]
+    },
+    {
+      "before": [
+        "m",
+        "x"
+      ],
+      "commands": [
+        "bookmarks.clearFromAllFiles"
+      ]
+    },
+    {
+      "before": [
+        "m",
+        "l"
+      ],
+      "commands": [
+        "bookmarks.list"
+      ]
+    },
+    // ----- file explorer -----
+    // (t / l / <CR> / ff inside the tree live in keybindings.json)
+    {
+      "before": [
+        "<leader>",
+        "e"
+      ],
+      "commands": [
+        "workbench.view.explorer"
+      ]
+    },
+    // ----- LSP -----
+    {
+      "before": [
+        "<leader>",
+        "r",
+        "n"
+      ],
+      "commands": [
+        "editor.action.rename"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "d"
+      ],
+      "commands": [
+        "editor.action.showHover"
+      ]
+    },
+    // NOTE: 'ca' shadows c + a-textobjects (caw, ca", ...). Change to <leader>ca if that bites.
+    {
+      "before": [
+        "c",
+        "a"
+      ],
+      "commands": [
+        "editor.action.quickFix"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "r"
+      ],
+      "commands": [
+        "editor.action.goToReferences"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "i"
+      ],
+      "commands": [
+        "editor.action.goToImplementation"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "d"
+      ],
+      "commands": [
+        "editor.action.revealDefinition"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "D"
+      ],
+      "commands": [
+        "editor.action.revealDeclaration"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "o"
+      ],
+      "commands": [
+        "workbench.action.gotoSymbol"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "w"
+      ],
+      "commands": [
+        "workbench.action.showAllSymbols"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "t"
+      ],
+      "commands": [
+        "editor.action.goToTypeDefinition"
+      ]
+    }
+    // lspToggleInlayHints (<leader>th): VS Code has no built-in toggle command
+  ],
+  // ---------- VISUAL MODE ----------
+  "vim.visualModeKeyBindingsNonRecursive": [
+    // moveTextUp / moveTextDown
+    {
+      "before": [
+        "K"
+      ],
+      "commands": [
+        "editor.action.moveLinesUpAction"
+      ]
+    },
+    {
+      "before": [
+        "J"
+      ],
+      "commands": [
+        "editor.action.moveLinesDownAction"
+      ]
+    },
+    // exitVisualMode
+    {
+      "before": [
+        "q"
+      ],
+      "after": [
+        "<Esc>"
+      ]
+    }
+  ],
+  "qmlLanguageServer.trace.server": "messages",
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+    "*.qrc": "qt-core.qrcEditor"
+  },
+  "qt-core.additionalQtPaths": [
+    {
+      "name": "Qt-5.15.19-linux-g++-x86_64_from_PATH",
+      "path": "/usr/sbin/qmake"
+    }
+  ],
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "workbench.colorTheme": "Matugen"
+}

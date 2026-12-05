@@ -21,3 +21,12 @@ output_path = "~/.cache/matugen/nvim-colors.lua"
 input_path = "~/.config/matugen/templates/kitty-colors.conf"
 output_path = "~/.cache/kitty/colors.conf"
 post_hook = "pkill -SIGUSR1 kitty"
+
+
+[templates.vscode-raw]
+input_path = '~/.config/matugen/templates/vscode-colors'
+output_path = '~/.cache/matugen/vscode-colors'
+
+[templates.vscode-json]
+input_path = '~/.config/matugen/templates/vscode-colors.json'
+output_path = '~/.cache/matugen/vscode-colors.json'
