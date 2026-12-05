@@ -171,12 +171,26 @@ create_bind(vars.kbFileExplorer, hl.dsp.exec_cmd(vars.fileExplorer))
 create_bind(vars.kbAudioSettings, hl.dsp.exec_cmd(vars.audioSettings))
 
 -- Utilities
-create_bind(vars.kbScreenshot, hl.dsp.exec_cmd("caelestia screenshot"), locked)
-create_bind(vars.kbScreenshotFreeze, hl.dsp.global("caelestia:screenshotFreeze"))
-create_bind(vars.kbScreenshotRegion, hl.dsp.global("caelestia:screenshot"))
-create_bind(vars.kbRecord, hl.dsp.exec_cmd("caelestia record"))
-create_bind(vars.kbRecordSound, hl.dsp.exec_cmd("caelestia record -s"))
-create_bind(vars.kbRecordRegion, hl.dsp.exec_cmd("caelestia record -r"))
+create_bind(vars.kbScreenshot, hl.dsp.exec_cmd("hyprshot -m output"), locked)
+create_bind(vars.kbScreenshotFreeze, hl.dsp.exec_cmd("hyprshot -m region --freeze"))
+create_bind(vars.kbScreenshotRegion, hl.dsp.exec_cmd("hyprshot -m region"))
+create_bind(
+	vars.kbRecord,
+	hl.dsp.exec_cmd([[sh -c 'pkill -SIGINT wf-recorder || wf-recorder -f ~/Videos/rec-$(date +%F_%H-%M-%S).mp4']])
+)
+create_bind(
+	vars.kbRecordSound,
+	hl.dsp.exec_cmd(
+		[[sh -c 'pkill -SIGINT wf-recorder || wf-recorder --audio -f ~/Videos/rec-$(date +%F_%H-%M-%S).mp4']]
+	)
+)
+create_bind(
+	vars.kbRecordRegion,
+	hl.dsp.exec_cmd(
+		[[sh -c 'pkill -SIGINT wf-recorder || wf-recorder -g "$(slurp)" -f ~/Videos/rec-$(date +%F_%H-%M-%S).mp4']]
+	)
+)
+
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 create_bind(vars.kbWallpaperChanger, hl.dsp.exec_cmd("qs ipc call notch open wallpaper"))
 create_bind(vars.kbSchemeChanger, hl.dsp.exec_cmd("qs ipc call notch open schemechanger"))
