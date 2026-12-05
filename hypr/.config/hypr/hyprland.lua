@@ -23,7 +23,7 @@ local function maybe_copy(src, dst)
 end
 
 -- Maybe set current colours to defaults
-maybe_copy(hypr .. "/scheme/default.lua", hypr .. "/scheme/current.lua")
+maybe_copy(hypr .. "/scheme/default.lua", home .. "/.cache/hypr/scheme.lua")
 
 -- Default monitor conf
 hl.monitor({
