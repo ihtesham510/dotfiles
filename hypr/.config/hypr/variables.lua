@@ -6,7 +6,7 @@ return {
 	------------------
 
 	-- Apps
-	terminal = "foot",
+	terminal = "kitty",
 	browser = "google-chrome",
 	editor = "codium",
 	fileExplorer = "nautilus",
