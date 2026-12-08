@@ -8,6 +8,13 @@
 !.config/yazi
 !.config/kitty
 
+# vscode
+!.config/Code/User/settings.json
+!.config/Code/User/keybindings.json
+
+# yazi
+yazi/.config/yazi/theme.toml
+
 !.local/share
 .local/share/*
 !.local/share/rofi
