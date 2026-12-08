@@ -49,7 +49,7 @@ return {
 	-- Misc
 	volumeStep = 10,
 	volumeMax = 100,
-	cursorTheme = "sweet-cursors",
+	cursorTheme = "Bibata-Modern-Classic",
 	cursorSize = 28,
 	sleepGestureCmd = "systemctl suspend-then-hibernate",
 
