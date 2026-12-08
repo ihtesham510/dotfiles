@@ -1,35 +1,29 @@
 pragma Singleton
 import Quickshell
 
-// What the notch is currently showing.
-// Add new entries to Mode as more panels are built (Theme, Clipboard, ...).
 Singleton {
     enum Mode {
-        Idle,
+        Clock,
         Launcher,
-        Expand,
-        Hoverd,
-        ExpandedWide,
-        VolumeMeter,
-        BrightnessMeter,
-        ControlCenter,
-        SchemeChanger,
-        PowerCenter
+        WallpaperPicker,
+        SchemePicker
     }
 
-    property int mode: NotchState.Mode.Idle
+    property int mode: NotchState.Mode.Clock
 
-    readonly property bool open: mode !== NotchState.Mode.Idle
+    onModeChanged: {
+        console.log("mode ->", mode);
+    }
 
     function setMode(next): void {
         mode = next;
     }
 
     function close(): void {
-        mode = NotchState.Mode.Idle;
+        mode = NotchState.Mode.Clock;
     }
 
     function toggle(next): void {
-        mode = (mode === next) ? NotchState.Mode.Idle : next;
+        mode = (mode === next) ? NotchState.Mode.Clock : next;
     }
 }

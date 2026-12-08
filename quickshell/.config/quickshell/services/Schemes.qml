@@ -2,6 +2,7 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs.services
 
 Singleton {
     id: root
@@ -90,7 +91,7 @@ Singleton {
     Process {
         id: loadMode
         command: ["sh", "-c", "[ -f \"$1\" ] && cat \"$1\"", "sh", root.modeFile]
-        running: false   // started by loadScheme
+        running: false
 
         stdout: StdioCollector {
             onStreamFinished: {

@@ -4,7 +4,7 @@ import QtQuick
 import qs.services
 
 Singleton {
-    readonly property color background: Colours.role("surface_container", "black")
+    readonly property color background: Colours.role("background", "black")
 
     readonly property color foreground: Colours.role("on_surface", "white")
     readonly property color muted: Colours.role("on_surface_variant", "#a0a0a0")

@@ -1,224 +1,171 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 import qs
 import qs.services
+import Quickshell.Hyprland
 
-// The launcher body. Fills the notch and is shown only in Launcher mode.
 Item {
     id: root
+    anchors.fill: parent
+
+    HyprlandFocusGrab {
+        id: grab
+        windows: [QsWindow.window]
+        active: root.visible && QsWindow.window !== null
+    }
 
     signal closeRequested
 
-    function focusInput(): void {
-        search.forceActiveFocus();
+    function focusInput() {
+        input.forceActiveFocus();
     }
 
-    function reset(): void {
-        search.text = "";
-        results.currentIndex = results.count > 0 ? 0 : -1;
-    }
-
-    function moveSelection(delta: int): void {
-        if (results.count === 0)
+    function launch(entry) {
+        if (!entry)
             return;
-
-        let base = results.currentIndex;
-        if (base < 0)
-            base = delta > 0 ? -1 : 0;
-
-        results.currentIndex = (base + delta + results.count) % results.count;
-    }
-
-    function activate(index: int): void {
-        const list = results.model;
-        if (!list || index < 0 || index >= list.length)
-            return;
-
-        list[index].execute();
+        entry.execute();
+        input.text = "";
         root.closeRequested();
-    }
-
-    function handleEscape(event): void {
-        if (search.text.length > 0) {
-            search.text = "";
-        } else {
-            root.closeRequested();
-        }
-        event.accepted = true;
     }
 
     onVisibleChanged: {
         if (visible) {
-            reset();
-            // Immediate attempt plus a deferred retry: the Hyprland focus grab
-            // may not have handed the keyboard to this window yet.
             focusInput();
-            Qt.callLater(focusInput);
+        } else {
+            input.text = "";
         }
     }
 
-    // Fallback for when focus moves away from the search field.
-    Keys.onEscapePressed: event => root.handleEscape(event)
+    Component.onCompleted: focusInput()
 
-    Keys.onUpPressed: event => {
-        root.moveSelection(-1);
-        event.accepted = true;
-    }
-
-    Keys.onDownPressed: event => {
-        root.moveSelection(1);
-        event.accepted = true;
-    }
-
-    // --- Search field -----------------------------------------------------
-
-    Rectangle {
-        id: searchBox
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.topMargin: 14
-        anchors.leftMargin: 14
-        anchors.rightMargin: 14
-        height: 44
-        radius: 12
-        color: "transparent"
-
-        Behavior on border.color {
-            ColorAnimation {
-                duration: 140
-            }
-        }
-
-        IconImage {
-            id: searchIcon
-            anchors.left: parent.left
-            anchors.leftMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
-            implicitSize: 16
-            source: Quickshell.iconPath("system-search", true)
-        }
-
-        Text {
-            anchors.left: search.left
-            anchors.verticalCenter: search.verticalCenter
-            visible: search.text.length === 0
-            text: "Search applications…"
-            color: Theme.muted
-            font.pixelSize: 15
-        }
-
-        TextInput {
-            id: search
-            anchors.left: searchIcon.right
-            anchors.leftMargin: 10
-            anchors.right: hint.left
-            anchors.rightMargin: 10
-            anchors.verticalCenter: parent.verticalCenter
-
-            color: Theme.foreground
-            font.pixelSize: 15
-            selectionColor: Theme.success
-            selectedTextColor: Theme.background
-            selectByMouse: true
-            clip: true
-            focus: true
-
-            onAccepted: root.activate(results.currentIndex)
-
-            // Arrow keys are handled here before the TextInput consumes them.
-            Keys.onEscapePressed: event => root.handleEscape(event)
-            Keys.onUpPressed: event => {
-                root.moveSelection(-1);
-                event.accepted = true;
-            }
-            Keys.onDownPressed: event => {
-                root.moveSelection(1);
-                event.accepted = true;
-            }
-        }
-
-        Text {
-            id: hint
-            anchors.right: parent.right
-            anchors.rightMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
-            text: "esc"
-            color: Theme.muted
-            font.pixelSize: 10
-        }
-    }
-
-    Rectangle {
-        id: divider
-        anchors.top: searchBox.bottom
-        anchors.topMargin: 10
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.leftMargin: 14
-        anchors.rightMargin: 14
-        height: 1
-        color: "transparent"
-    }
-
-    // --- Results ----------------------------------------------------------
-
-    ListView {
-        id: results
-        anchors.top: divider.bottom
-        anchors.topMargin: 8
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: footer.top
-        anchors.leftMargin: 10
-        anchors.rightMargin: 10
-        anchors.bottomMargin: 6
-
-        clip: true
-        spacing: 2
-        cacheBuffer: 0
-        keyNavigationWraps: true
-        boundsBehavior: Flickable.StopAtBounds
-        model: Applications.search(search.text)
-        currentIndex: -1
-
-        delegate: LauncherItem {
-            width: results.width
-            view: results
-            onActivated: root.activate(index)
-        }
-
-        onModelChanged: currentIndex = count > 0 ? 0 : -1
-        onCountChanged: currentIndex = count > 0 ? 0 : -1
-        onCurrentIndexChanged: {
-            if (currentIndex >= 0)
-                positionViewAtIndex(currentIndex, ListView.Contain);
-        }
-    }
-
-    Text {
-        anchors.top: divider.bottom
-        anchors.bottom: footer.top
-        anchors.left: parent.left
-        anchors.right: parent.right
+    ColumnLayout {
+        anchors.fill: parent
         anchors.margins: 20
-        verticalAlignment: Text.AlignVCenter
-        horizontalAlignment: Text.AlignHCenter
-        visible: results.count === 0
-        text: search.text.length === 0 ? "No applications found" : "No matches for \"" + search.text + "\""
-        color: Theme.muted
-        font.pixelSize: 12
-        wrapMode: Text.Wrap
-    }
+        spacing: 6
 
-    Item {
-        id: footer
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.leftMargin: 16
-        anchors.rightMargin: 16
-        height: 13
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.bottomMargin: 12
+            spacing: 10
+
+            Icon {
+                source: Icons.url('search')
+                size: 18
+                icon_color: Theme.muted
+            }
+
+            TextInput {
+                id: input
+                Layout.fillWidth: true
+                verticalAlignment: TextInput.AlignVCenter
+                color: Theme.secondary
+                selectionColor: Theme.primary
+                font.pixelSize: 14
+                clip: true
+                focus: true
+
+                onTextChanged: list.currentIndex = 0
+                onAccepted: root.launch(list.currentItem ? list.currentItem.modelData : null)
+
+                Keys.onEscapePressed: {
+                    text = "";
+                    root.closeRequested();
+                }
+                Keys.onDownPressed: list.incrementCurrentIndex()
+                Keys.onUpPressed: list.decrementCurrentIndex()
+
+                Text {
+                    visible: input.text.length === 0
+                    text: "Search..."
+                    color: Theme.muted
+                    font: input.font
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+            Text {
+                text: list.currentIndex + 1 + '/' + list.count
+                color: Theme.muted
+            }
+        }
+
+        ListView {
+            id: list
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            spacing: 2
+            currentIndex: 0
+            keyNavigationWraps: true
+            boundsBehavior: Flickable.StopAtBounds
+            highlightMoveDuration: 0
+
+            model: ScriptModel {
+                values: Applications.search(input.text)
+            }
+
+            delegate: Rectangle {
+                id: item
+                required property var modelData
+                required property int index
+
+                width: ListView.view.width
+                height: 44
+                radius: 8
+                color: ListView.isCurrentItem ? Theme.surface : (mouse.containsMouse ? Theme.surfaceHover : "transparent")
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 10
+                    anchors.rightMargin: 10
+                    spacing: 12
+
+                    Image {
+                        Layout.preferredWidth: 28
+                        Layout.preferredHeight: 28
+                        sourceSize: Qt.size(28, 28)
+                        fillMode: Image.PreserveAspectFit
+                        asynchronous: true
+                        source: Quickshell.iconPath(item.modelData.icon, "application-x-executable")
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: item.modelData.name
+                            color: Theme.foreground
+                            font.pixelSize: 14
+                            elide: Text.ElideRight
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            visible: text.length > 0
+                            text: item.modelData.comment || item.modelData.genericName || ""
+                            color: Theme.muted
+                            font.pixelSize: 11
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+
+                MouseArea {
+                    id: mouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: root.launch(item.modelData)
+                }
+            }
+        }
+        Text {
+            text: "Press Enter to Select"
+            font.pixelSize: 10
+            color: Theme.muted
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignRight
+        }
     }
 }

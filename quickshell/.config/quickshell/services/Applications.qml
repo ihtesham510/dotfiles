@@ -1,8 +1,6 @@
 pragma Singleton
 import Quickshell
 
-// Application database + search, backed by Quickshell's DesktopEntries.
-// The binding on `apps` re-evaluates when the desktop entry scan finishes.
 Singleton {
     id: root
 
@@ -33,7 +31,10 @@ Singleton {
         for (let i = 0; i < list.length; i++) {
             const score = rank(list[i], q);
             if (score > 0)
-                matches.push({ entry: list[i], score: score });
+                matches.push({
+                    entry: list[i],
+                    score: score
+                });
         }
 
         matches.sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name));

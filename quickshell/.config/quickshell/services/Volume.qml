@@ -1,26 +1,19 @@
 pragma Singleton
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Pipewire
 
-// The default sink plus every volume action the shell can take.
-//
-// `volumeUpdated` is emitted for *actions*, not only for property changes.
-// Pipewire reports nothing when the user presses "volume up" at 100% or mutes
-// an already muted sink, so the on-screen meter would never appear for those.
 Singleton {
     id: root
 
     readonly property var sink: Pipewire.defaultAudioSink
+    readonly property var source: Pipewire.defaultAudioSource
     readonly property var audio: root.sink?.audio ?? null
+    readonly property var micAudio: root.source?.audio ?? null
 
-    // ── Displayed level ─────────────────────────────────────────────
-    // Pipewire echoes a write back through the node *and* the device route it
-    // goes through. The two echoes can arrive out of order and still carry the
-    // previous level, which made the OSD flash the old percentage before the
-    // new one. Commands therefore update `displayed` immediately, and echoes of
-    // our own write are ignored until Pipewire confirms the value we asked for.
+    readonly property var outputDevices: Pipewire.nodes.values.filter(n => !n.isStream && n.isSink)
+    readonly property var inputDevices: Pipewire.nodes.values.filter(n => !n.isStream && !n.isSink && n.audio)
+
     property real displayed: 0.0
     property real commanded: 0.0
     property bool settling: false
@@ -31,19 +24,24 @@ Singleton {
     readonly property bool atMax: root.volume >= 0.999
     readonly property bool atMin: root.volume <= 0.001
 
-    // Keyboard shortcut step, matches `volumeStep` in the hyprland config.
+    property real micDisplayed: 0.0
+    property real micCommanded: 0.0
+    property bool micSettling: false
+
+    readonly property real micVolume: root.micDisplayed
+    readonly property int micPercent: Math.round(root.micVolume * 100)
+    readonly property bool micMuted: root.micAudio?.muted ?? false
+    readonly property bool micAtMax: root.micVolume >= 0.999
+    readonly property bool micAtMin: root.micVolume <= 0.001
+
     readonly property real step: 0.10
-    // Finer step for the mouse wheel / trackpad.
     readonly property real wheelStep: 0.05
 
     signal volumeUpdated
+    signal micUpdated
 
-    // ── Startup guard ───────────────────────────────────────────────
-    // Pipewire publishes the default sink a moment after login. Binding it
-    // looks exactly like a volume change, which used to pop the OSD up on its
-    // own at boot. Changes are ignored until the sink has been up for a moment;
-    // explicit actions still always show the OSD.
     property bool ready: false
+    property bool micReady: false
 
     Timer {
         id: readyTimer
@@ -51,44 +49,66 @@ Singleton {
         onTriggered: root.ready = true
     }
 
-    onAudioChanged: {
-        root.ready = false;
-        if (root.audio) {
-            root.displayed = root.audio.volume;
-            readyTimer.restart();
-        }
+    Timer {
+        id: micReadyTimer
+        interval: 1200
+        onTriggered: root.micReady = true
     }
 
-    Component.onCompleted: {
-        if (root.audio)
-            readyTimer.start();
-    }
-
-    // Gives up waiting for a confirmation that never arrives (for example a
-    // write that was a no-op because the value was already at its limit). The
-    // displayed value is deliberately left alone here: syncing it back to
-    // Pipewire is what made the OSD flash the previous level.
     Timer {
         id: settleTimer
         interval: 500
         onTriggered: root.settling = false
     }
 
+    Timer {
+        id: micSettleTimer
+        interval: 500
+        onTriggered: root.micSettling = false
+    }
+
+    onAudioChanged: {
+        root.ready = false;
+        root.settling = false;
+        settleTimer.stop();
+        if (root.audio) {
+            root.displayed = root.audio.volume;
+            readyTimer.restart();
+        }
+    }
+
+    onMicAudioChanged: {
+        root.micReady = false;
+        root.micSettling = false;
+        micSettleTimer.stop();
+        if (root.micAudio) {
+            root.micDisplayed = root.micAudio.volume;
+            micReadyTimer.restart();
+        }
+    }
+
+    Component.onCompleted: {
+        if (root.audio) {
+            root.displayed = root.audio.volume;
+            readyTimer.start();
+        }
+        if (root.micAudio) {
+            root.micDisplayed = root.micAudio.volume;
+            micReadyTimer.start();
+        }
+    }
+
     PwObjectTracker {
-        objects: [root.sink]
+        objects: [root.sink, root.source].concat(root.outputDevices, root.inputDevices)
     }
 
     Connections {
         target: root.audio
 
-        // External changes (wpctl, other apps, a headset's buttons) and the
-        // confirmation of our own writes.
         function onVolumeChanged() {
             const value = root.audio.volume;
 
             if (root.settling) {
-                // Ignore a stale echo, adopt the value we asked for as soon as
-                // Pipewire confirms it.
                 if (Math.abs(value - root.commanded) > 0.005)
                     return;
                 root.settling = false;
@@ -108,6 +128,32 @@ Singleton {
         }
     }
 
+    Connections {
+        target: root.micAudio
+
+        function onVolumeChanged() {
+            const value = root.micAudio.volume;
+
+            if (root.micSettling) {
+                if (Math.abs(value - root.micCommanded) > 0.005)
+                    return;
+                root.micSettling = false;
+                micSettleTimer.stop();
+                root.micDisplayed = value;
+                return;
+            }
+
+            root.micDisplayed = value;
+            if (root.micReady)
+                root.micUpdated();
+        }
+
+        function onMutedChanged() {
+            if (root.micReady)
+                root.micUpdated();
+        }
+    }
+
     function setVolume(value: real): void {
         const next = Math.max(0.0, Math.min(1.0, value));
         root.displayed = next;
@@ -116,8 +162,11 @@ Singleton {
         settleTimer.restart();
         if (root.audio && Math.abs(root.audio.volume - next) > 0.0001)
             root.audio.volume = next;
-        // Always notify, even when clamped: the user did press the key.
         root.volumeUpdated();
+    }
+
+    function setVolumePercent(percent: real): void {
+        root.setVolume(percent / 100);
     }
 
     function changeVolume(delta: real): void {
@@ -144,32 +193,66 @@ Singleton {
         root.volumeUpdated();
     }
 
-    // qs ipc call volume up
-    // qs ipc call volume down
-    // qs ipc call volume mute
-    // qs ipc call volume set 40
-    // qs ipc call volume get
-    IpcHandler {
-        target: "volume"
+    function setMicVolume(value: real): void {
+        const next = Math.max(0.0, Math.min(1.0, value));
+        root.micDisplayed = next;
+        root.micCommanded = next;
+        root.micSettling = true;
+        micSettleTimer.restart();
+        if (root.micAudio && Math.abs(root.micAudio.volume - next) > 0.0001)
+            root.micAudio.volume = next;
+        root.micUpdated();
+    }
 
-        function up(): void {
-            root.volumeUp();
-        }
+    function setMicPercent(percent: real): void {
+        root.setMicVolume(percent / 100);
+    }
 
-        function down(): void {
-            root.volumeDown();
-        }
+    function changeMicVolume(delta: real): void {
+        root.setMicVolume(root.micVolume + delta);
+    }
 
-        function mute(): void {
-            root.toggleMute();
-        }
+    function micUp(): void {
+        root.setMicVolume(root.micVolume + root.step);
+    }
 
-        function set(percent: int): void {
-            root.setVolume(percent / 100);
-        }
+    function micDown(): void {
+        root.setMicVolume(root.micVolume - root.step);
+    }
 
-        function get(): int {
-            return root.volumePercent;
-        }
+    function toggleMicMute(): void {
+        if (root.micAudio)
+            root.micAudio.muted = !root.micAudio.muted;
+        root.micUpdated();
+    }
+
+    function setMicMuted(muted: bool): void {
+        if (root.micAudio)
+            root.micAudio.muted = muted;
+        root.micUpdated();
+    }
+
+    function deviceName(node): string {
+        if (!node)
+            return "";
+        return node.nickname || node.description || node.name;
+    }
+
+    function isDefaultOutput(node): bool {
+        return !!node && !!root.sink && node.id === root.sink.id;
+    }
+
+    function isDefaultInput(node): bool {
+        return !!node && !!root.source && node.id === root.source.id;
+    }
+
+    function setOutputDevice(node): void {
+        if (node)
+            Pipewire.preferredDefaultAudioSink = node;
+    }
+
+    function setInputDevice(node): void {
+        if (node)
+            Pipewire.preferredDefaultAudioSource = node;
     }
 }

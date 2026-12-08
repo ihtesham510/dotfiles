@@ -49,7 +49,7 @@ end
 
 -- Launcher
 local launcher_default = normalise_keybind("SUPER + SUPER_L")
-create_bind(vars.kbLauncher, hl.dsp.exec_cmd("qs ipc call notch toggle"), function(key)
+create_bind(vars.kbLauncher, hl.dsp.exec_cmd("qs ipc call launcher toggle"), function(key)
 	return normalise_keybind(key) == launcher_default and release or nil
 end)
 
@@ -192,8 +192,8 @@ create_bind(
 )
 
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
-create_bind(vars.kbWallpaperChanger, hl.dsp.exec_cmd("qs ipc call notch open wallpaper"))
-create_bind(vars.kbSchemeChanger, hl.dsp.exec_cmd("qs ipc call notch open schemechanger"))
+create_bind(vars.kbWallpaperChanger, hl.dsp.exec_cmd("qs ipc call wallpaper_picker toggle"))
+create_bind(vars.kbSchemeChanger, hl.dsp.exec_cmd("qs ipc call scheme_picker toggle"))
 create_bind(vars.kbPowerControl, hl.dsp.exec_cmd("qs ipc call notch open powerpanel"))
 
 -- Brightness
