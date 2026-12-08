@@ -2,8 +2,24 @@
 fallback_color = "#ffbf9b"
 contrast = 0.0
 source_color_index = 0
-caching = false
+caching = true
 prefer = "saturation"
+
+[config.custom_colors]
+green = "#a6e3a1"
+yellow = "#f9e2af"
+
+[config.wallpaper]
+command = "awww"
+arguments = [
+  "img",
+  "--transition-type",
+  "center",
+  "--transition-duration",
+  "1.2",
+]
+set = true
+
 
 [templates.quickshell]
 input_path = '~/.config/matugen/templates/quickshell.json'
@@ -40,3 +56,12 @@ post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings s
 input_path = '~/.config/matugen/templates/gtk-colors.css'
 output_path = '~/.config/gtk-4.0/colors.css'
 post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
+
+[templates.tmux]
+input_path = "~/.config/matugen/templates/tmux.conf"
+output_path = "~/.config/tmux/matugen.conf"
+post_hook = "tmux source-file ~/.config/tmux/matugen.conf 2>/dev/null || true"
+
+[templates.yazi]
+input_path = "~/.config/matugen/templates/yazi-theme.toml"
+output_path = "~/.config/yazi/theme.toml"

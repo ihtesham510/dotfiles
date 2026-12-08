@@ -1,5 +1,5 @@
 {
-  "background": "{{colors.background.default.hex}}",
+  "background": "{{colors.source_color.default.hex | set_saturation: 100.0 | set_lightness: 2.6}}",
   "on_background": "{{colors.on_background.default.hex}}",
   "surface": "{{colors.surface.default.hex}}",
   "surface_dim": "{{colors.surface_dim.default.hex}}",
